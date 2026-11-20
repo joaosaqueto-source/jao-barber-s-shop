@@ -134,7 +134,7 @@ function Hero({ onBook }: { onBook: () => void }) {
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-50" />
               <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
             </span>
-            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/80">Aberto hoje · até 20h</span>
+            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/80">Seg a sex · até 20h</span>
           </div>
           <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-amber-300">Mais que um corte. Um ritual.</p>
           <h1 className="font-display text-5xl leading-[0.98] tracking-[-0.04em] text-[#f7f3ec] sm:text-7xl md:text-8xl">
@@ -170,7 +170,7 @@ function ServicesSection({ onBook }: { onBook: (intent?: BookingIntent) => void 
   return (
     <section id="servicos" className="scroll-mt-20 bg-[#10100f] px-5 py-24 sm:px-8 sm:py-28 lg:px-12">
       <div className="mx-auto max-w-7xl">
-        <SectionHeading eyebrow="Nosso menu" title="O cuidado certo,\nno seu tempo." description="Um bom corte começa com uma boa conversa. Escolha seu ritual e deixe o resto com a gente." />
+        <SectionHeading eyebrow="Nosso menu" title="O cuidado certo, no seu tempo." description="Um bom corte começa com uma boa conversa. Escolha seu ritual e deixe o resto com a gente." />
         <div className="mb-8 flex flex-wrap gap-2" role="tablist" aria-label="Categorias de serviços">
           {serviceCategories.map((item) => (
             <button
@@ -218,8 +218,8 @@ function GallerySection({ onBook }: { onBook: (intent?: BookingIntent) => void }
   return (
     <section id="galeria" className="scroll-mt-20 border-y border-white/[0.06] bg-[#151513] px-5 py-24 sm:px-8 sm:py-28 lg:px-12">
       <div className="mx-auto max-w-7xl">
-        <SectionHeading eyebrow="Inspire-se" title="Galeria de estilos" description="Referências reais para chegar na cadeira já sabendo o que te faz sentir bem." />
-        <div className="mb-7 flex gap-2 overflow-x-auto pb-2" role="tablist" aria-label="Filtrar galeria por categoria">
+        <SectionHeading eyebrow="Inspire-se" title="Galeria de estilos" description="Ideias de corte e acabamento para chegar na cadeira já sabendo o que te faz sentir bem." />
+        <div className="mb-7 flex flex-wrap gap-2" role="tablist" aria-label="Filtrar galeria por categoria">
           {galleryCategories.map((item) => (
             <button key={item} type="button" role="tab" aria-selected={category === item} onClick={() => setCategory(item)} className={`min-h-10 shrink-0 rounded-full border px-4 text-[11px] font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${category === item ? "border-amber-500/60 bg-amber-500/10 text-amber-300" : "border-white/10 text-white/50 hover:border-white/25 hover:text-white"}`}>
               {item}
@@ -288,7 +288,7 @@ function TeamSection({ onBook }: { onBook: (intent?: BookingIntent) => void }) {
   return (
     <section id="equipe" className="scroll-mt-20 bg-[#10100f] px-5 py-24 sm:px-8 sm:py-28 lg:px-12">
       <div className="mx-auto max-w-7xl">
-        <SectionHeading eyebrow="Quem faz acontecer" title="Mãos experientes.\nConversa boa." description="Cada barbeiro tem seu jeito. O que não muda é o cuidado com o seu." />
+        <SectionHeading eyebrow="Quem faz acontecer" title="Mãos experientes. Conversa boa." description="Cada barbeiro tem seu jeito. O que não muda é o cuidado com o seu." />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {barbers.map((barber, index) => (
             <motion.article key={barber.id} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.4, delay: index * 0.08 }} className="group overflow-hidden rounded-2xl border border-white/[0.08] bg-[#181816]">
@@ -318,7 +318,7 @@ function LocationSection() {
   return (
     <section id="localizacao" className="scroll-mt-20 border-t border-white/[0.06] bg-[#151513] px-5 py-24 sm:px-8 sm:py-28 lg:px-12">
       <div className="mx-auto max-w-7xl">
-        <SectionHeading eyebrow="Chega mais" title="Seu lugar na\ncadeira está aqui." description="No coração de Pinheiros, com café passado e tempo reservado para você." />
+        <SectionHeading eyebrow="Chega mais" title="Seu lugar na cadeira está aqui." description="No coração de Pinheiros, com café passado e tempo reservado para você." />
         <div className="grid gap-4 lg:grid-cols-[0.85fr_1.15fr]">
           <div className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#1a1a18] p-6 sm:p-8">
             <div>
@@ -386,6 +386,7 @@ function Footer({ onBook }: { onBook: () => void }) {
             Agendar horário <ArrowUpRight size={16} aria-hidden="true" />
           </button>
         </div>
+        <p className="border-b border-white/10 py-4 text-[10px] leading-5 text-white/40">Imagens, equipe, preços, endereço e contatos são demonstrativos; substitua pelos dados reais antes de publicar.</p>
         <div className="flex flex-col gap-6 py-7 sm:flex-row sm:items-center sm:justify-between">
           <a href="#inicio" className="font-display text-xl text-[#f4f0e9]">Jão Barber&apos;s Shop</a>
           <p className="text-[10px] text-white/40">© {new Date().getFullYear()} Jão Barber&apos;s Shop. Todos os direitos reservados.</p>
