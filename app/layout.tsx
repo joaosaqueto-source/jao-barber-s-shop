@@ -4,7 +4,7 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: "Jão Barber's Shop | Estilo clássico, precisão moderna",
-  description: "Cortes com personalidade, barba na navalha e cuidado de verdade em Pinheiros, São Paulo. Agende seu horário na Jão Barber's Shop.",
+  description: "Cortes com personalidade, barba na navalha e cuidado de verdade em Roncador, Paraná. Agende seu horário na Jão Barber's Shop.",
   generator: 'v0.app',
   icons: {
     icon: [

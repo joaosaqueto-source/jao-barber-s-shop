@@ -64,7 +64,7 @@ function Header({ onBook }: { onBook: () => void }) {
           </span>
           <span className="flex flex-col leading-none">
             <span className="font-display text-lg tracking-tight text-[#f4f0e9]">Jão Barber&apos;s</span>
-            <span className="mt-1.5 text-[9px] font-semibold uppercase tracking-[0.24em] text-amber-400/80">Shop · São Paulo</span>
+            <span className="mt-1.5 text-[9px] font-semibold uppercase tracking-[0.24em] text-amber-400/80">Shop · Roncador</span>
           </span>
         </a>
 
@@ -156,7 +156,7 @@ function Hero({ onBook }: { onBook: () => void }) {
         <div className="mt-auto flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/15 pt-5 text-[10px] font-medium uppercase tracking-[0.14em] text-white/55 sm:absolute sm:bottom-8 sm:right-12 sm:mt-0 sm:border-0 sm:pt-0">
           <span className="inline-flex items-center gap-2"><Star size={13} className="text-amber-400" fill="currentColor" aria-hidden="true" /> Cuidado em cada detalhe</span>
           <span className="hidden h-4 w-px bg-white/20 sm:block" />
-          <span>Pinheiros · São Paulo</span>
+          <span>Roncador · Paraná</span>
         </div>
       </div>
     </section>
@@ -307,15 +307,15 @@ function LocationSection() {
   return (
     <section id="localizacao" className="scroll-mt-20 border-t border-white/[0.06] bg-[#151513] px-5 py-24 sm:px-8 sm:py-28 lg:px-12">
       <div className="mx-auto max-w-7xl">
-        <SectionHeading eyebrow="Chega mais" title="Seu lugar na cadeira está aqui." description="No coração de Pinheiros, com café passado e tempo reservado para você." />
+        <SectionHeading eyebrow="Chega mais" title="Seu lugar na cadeira está aqui." description="No coração de Roncador, com café passado e tempo reservado para você." />
         <div className="grid gap-4 lg:grid-cols-[0.85fr_1.15fr]">
           <div className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#1a1a18] p-6 sm:p-8">
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-amber-400">Visite a barbearia</p>
               <address className="mt-4 not-italic">
-                <p className="font-display text-2xl leading-snug">Rua dos Pinheiros, 420<br />Pinheiros, São Paulo — SP</p>
+                <p className="font-display text-2xl leading-snug">Roncador — PR</p>
               </address>
-              <a href="https://www.google.com/maps/search/?api=1&query=Rua+dos+Pinheiros+420+S%C3%A3o+Paulo" target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-amber-300 transition hover:text-amber-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400">
+              <a href="https://www.google.com/maps/search/?api=1&query=Roncador%2C+Paran%C3%A1" target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-amber-300 transition hover:text-amber-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400">
                 Abrir no mapa <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </div>
@@ -329,7 +329,7 @@ function LocationSection() {
             </div>
           </div>
           <a
-            href="https://www.google.com/maps/search/?api=1&query=Rua+dos+Pinheiros+420+S%C3%A3o+Paulo"
+            href="https://www.google.com/maps/search/?api=1&query=Roncador%2C+Paran%C3%A1"
             target="_blank"
             rel="noreferrer"
             aria-label="Abrir localização da Jão Barber's Shop no Google Maps"
@@ -349,7 +349,7 @@ function LocationSection() {
               <span className="flex size-14 items-center justify-center rounded-full border border-amber-400/50 bg-[#151513]/80 text-amber-300 shadow-[0_0_40px_rgba(245,158,11,0.12)] transition group-hover:-translate-y-1">
                 <MapPin size={22} aria-hidden="true" />
               </span>
-              <span className="mt-4 rounded-full border border-white/10 bg-[#141412]/80 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/80 backdrop-blur-sm">Pinheiros · São Paulo</span>
+              <span className="mt-4 rounded-full border border-white/10 bg-[#141412]/80 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/80 backdrop-blur-sm">Roncador · Paraná</span>
               <span className="mt-2 text-[9px] text-white/40">Mapa ilustrativo · toque para abrir no Google Maps</span>
             </div>
             <span className="absolute bottom-5 right-5 flex size-10 items-center justify-center rounded-full border border-white/15 bg-black/25 text-white/80 transition group-hover:border-amber-400/50 group-hover:text-amber-300">
