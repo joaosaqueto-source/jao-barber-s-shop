@@ -191,9 +191,9 @@ function ServicesSection({ onBook }: { onBook: (intent?: BookingIntent) => void 
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <h3 className="font-display text-2xl text-[#f1eee7] transition group-hover:text-amber-300">{item.name}</h3>
-                  <p className="mt-1.5 text-xs text-white/45">{item.description}</p>
+                  <p className="mt-1.5 text-xs text-white/45">{item.isAddOn ? "Adicional · " : ""}{item.description}</p>
                 </div>
-                <span className="shrink-0 text-sm font-semibold text-amber-300">{item.price}</span>
+                <span className="shrink-0 text-sm font-semibold text-amber-300">{item.isAddOn ? "+ " : ""}{item.price}</span>
               </div>
               <div className="mt-5 flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] text-white/40"><Clock3 size={13} aria-hidden="true" /> {item.duration}</span>
@@ -239,7 +239,7 @@ function GallerySection({ onBook }: { onBook: (intent?: BookingIntent) => void }
                 exit={{ opacity: 0, scale: 0.98 }}
                 transition={{ duration: 0.25, delay: Math.min(index * 0.03, 0.12) }}
                 onClick={() => setActiveImage(item)}
-                aria-label={`Ver foto: ${item.title}, por ${item.barber}`}
+                aria-label={`Ver foto: ${item.title}`}
                 className={`group relative isolate overflow-hidden rounded-2xl bg-[#24231f] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400 ${isFeatured ? "md:col-span-2 md:row-span-2" : ""}`}
               >
                 <Image src={item.image} alt={item.alt} fill sizes={isFeatured ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 100vw"} className="-z-20 object-cover transition duration-700 group-hover:scale-105" />
@@ -250,7 +250,6 @@ function GallerySection({ onBook }: { onBook: (intent?: BookingIntent) => void }
                 <span className="absolute inset-x-0 bottom-0 p-5">
                   <span className="mb-2 block text-[9px] font-semibold uppercase tracking-[0.2em] text-amber-300">{item.category}</span>
                   <span className="block font-display text-xl text-white sm:text-2xl">{item.title}</span>
-                  <span className="mt-1.5 block text-[10px] text-white/60">por {item.barber}</span>
                 </span>
               </motion.button>
             )
@@ -271,7 +270,7 @@ function GallerySection({ onBook }: { onBook: (intent?: BookingIntent) => void }
                 </button>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-amber-300">{activeImage.category}</p>
                 <h3 className="mt-3 font-display text-3xl sm:text-4xl">{activeImage.title}</h3>
-                <p className="mt-3 text-sm text-white/55">Um trabalho de {activeImage.barber}, feito com tempo, técnica e atenção aos detalhes.</p>
+                <p className="mt-3 text-sm text-white/55">Inspire-se neste resultado, feito com técnica e atenção aos detalhes.</p>
                 <button type="button" onClick={() => { setActiveImage(null); onBook({ service: activeImage.service }) }} className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-amber-500 px-5 text-sm font-semibold text-[#19140d] transition hover:bg-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300">
                   Agendar este estilo <ArrowUpRight size={16} aria-hidden="true" />
                 </button>
@@ -288,24 +287,14 @@ function TeamSection({ onBook }: { onBook: (intent?: BookingIntent) => void }) {
   return (
     <section id="equipe" className="scroll-mt-20 bg-[#10100f] px-5 py-24 sm:px-8 sm:py-28 lg:px-12">
       <div className="mx-auto max-w-7xl">
-        <SectionHeading eyebrow="Quem faz acontecer" title="Mãos experientes. Conversa boa." description="Cada barbeiro tem seu jeito. O que não muda é o cuidado com o seu." />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <SectionHeading eyebrow="Nossa equipe" title="Quem cuida do seu estilo." description="Escolha seu barbeiro e reserve seu horário." />
+        <div className="grid max-w-4xl gap-4 sm:grid-cols-2">
           {barbers.map((barber, index) => (
-            <motion.article key={barber.id} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.4, delay: index * 0.08 }} className="group overflow-hidden rounded-2xl border border-white/[0.08] bg-[#181816]">
-              <div className="relative aspect-[4/4.3] overflow-hidden bg-[#24231f]">
-                <Image src={barber.image} alt={`Retrato de ${barber.name}, barbeiro da equipe`} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-[1.03]" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#181816] via-transparent to-transparent" />
-                <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-black/30 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-white/80 backdrop-blur-sm">{barber.experience}</span>
-              </div>
-              <div className="px-5 pb-5 pt-1">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-amber-400">{barber.specialty}</p>
-                <div className="mt-2 flex items-center justify-between gap-3">
-                  <h3 className="font-display text-2xl">{barber.name}</h3>
-                  <button type="button" onClick={() => onBook({ barber: barber.id })} aria-label={`Agendar com ${barber.name}`} className="flex size-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-white/70 transition hover:border-amber-400 hover:bg-amber-400 hover:text-[#17130c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
-                    <ArrowUpRight size={17} aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
+            <motion.article key={barber.id} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.4, delay: index * 0.08 }} className="flex flex-col justify-between gap-8 rounded-2xl border border-white/[0.08] bg-[#181816] p-6 sm:p-8">
+              <h3 className="font-display text-3xl text-[#f1eee7]">{barber.name}</h3>
+              <button type="button" onClick={() => onBook({ barber: barber.id })} aria-label={`Agendar com ${barber.name}`} className="inline-flex min-h-11 items-center justify-between gap-3 border-t border-white/10 pt-4 text-sm font-semibold text-white/70 transition hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
+                Agendar horário <ArrowUpRight size={16} aria-hidden="true" />
+              </button>
             </motion.article>
           ))}
         </div>
@@ -386,7 +375,7 @@ function Footer({ onBook }: { onBook: () => void }) {
             Agendar horário <ArrowUpRight size={16} aria-hidden="true" />
           </button>
         </div>
-        <p className="border-b border-white/10 py-4 text-[10px] leading-5 text-white/40">Imagens, equipe, preços, endereço e contatos são demonstrativos; substitua pelos dados reais antes de publicar.</p>
+        <p className="border-b border-white/10 py-4 text-[10px] leading-5 text-white/40">Valores, endereço e contatos devem ser confirmados antes de publicar.</p>
         <div className="flex flex-col gap-6 py-7 sm:flex-row sm:items-center sm:justify-between">
           <a href="#inicio" className="font-display text-xl text-[#f4f0e9]">Jão Barber&apos;s Shop</a>
           <p className="text-[10px] text-white/40">© {new Date().getFullYear()} Jão Barber&apos;s Shop. Todos os direitos reservados.</p>

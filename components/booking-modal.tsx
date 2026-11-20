@@ -13,7 +13,7 @@ type BookingModalProps = {
 }
 
 const timeSlots = ["09:00", "10:00", "11:30", "13:00", "14:30", "16:00", "17:30"]
-const stepLabels = ["Serviço", "Barbeiro", "Data e hora", "Seus dados"]
+const stepLabels = ["Corte e barba", "Barbeiro", "Data e hora", "Seus dados"]
 
 function getAvailableDates() {
   const dates: { value: string; weekday: string; day: string; month: string }[] = []
@@ -40,6 +40,7 @@ const availableDates = getAvailableDates()
 export function BookingModal({ open, onClose, initialService, initialBarber }: BookingModalProps) {
   const [step, setStep] = useState(0)
   const [service, setService] = useState(initialService ?? "")
+  const [addOns, setAddOns] = useState<string[]>([])
   const [barber, setBarber] = useState(initialBarber ?? "")
   const [date, setDate] = useState("")
   const [time, setTime] = useState("")
@@ -49,8 +50,10 @@ export function BookingModal({ open, onClose, initialService, initialBarber }: B
 
   useEffect(() => {
     if (!open) return
+    const requestedService = services.find((item) => item.id === initialService)
     setStep(0)
-    setService(initialService ?? "")
+    setService(requestedService?.isAddOn ? "" : requestedService?.id ?? "")
+    setAddOns(requestedService?.isAddOn ? [requestedService.id] : [])
     setBarber(initialBarber ?? "")
     setDate("")
     setTime("")
@@ -73,7 +76,9 @@ export function BookingModal({ open, onClose, initialService, initialBarber }: B
   }, [open, onClose])
 
   const selectedService = services.find((item) => item.id === service)
+  const selectedAddOns = services.filter((item) => addOns.includes(item.id) && item.isAddOn)
   const selectedBarber = barbers.find((item) => item.id === barber)
+  const totalPrice = (selectedService?.priceValue ?? 0) + selectedAddOns.reduce((total, item) => total + item.priceValue, 0)
   const canContinue = [Boolean(service), Boolean(barber), Boolean(date && time), true][step]
 
   function submitDetails(event: FormEvent<HTMLFormElement>) {
@@ -155,7 +160,7 @@ export function BookingModal({ open, onClose, initialService, initialBarber }: B
                 </span>
                 <h3 className="mt-5 text-xl font-semibold">Tudo certo, {name.split(" ")[0]}.</h3>
                 <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-white/60">
-                  {selectedService?.name} com {selectedBarber?.name} · {date && new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "long" }).format(new Date(`${date}T12:00:00`))} às {time}.
+                  {selectedService?.name} com {selectedBarber?.name}{selectedAddOns.length > 0 ? `, mais ${selectedAddOns.map((item) => item.name).join(", ")}` : ""} · {date && new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "long" }).format(new Date(`${date}T12:00:00`))} às {time}. Total demonstrativo: {new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(totalPrice)}.
                 </p>
                 <button
                   type="button"
@@ -168,30 +173,54 @@ export function BookingModal({ open, onClose, initialService, initialBarber }: B
             ) : (
               <form className="mt-7" onSubmit={step === 3 ? submitDetails : (event) => event.preventDefault()}>
                 {step === 0 && (
-                  <fieldset>
-                    <legend className="mb-3 text-sm font-medium text-white/75">Qual serviço combina com você?</legend>
-                    <div className="grid gap-2 sm:grid-cols-2">
-                      {services.map((item) => (
-                        <button
-                          key={item.id}
-                          type="button"
-                          aria-pressed={service === item.id}
-                          onClick={() => setService(item.id)}
-                          className={`rounded-xl border p-4 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
-                            service === item.id ? "border-amber-400/70 bg-amber-400/10" : "border-white/10 bg-white/[0.025] hover:border-white/25"
-                          }`}
-                        >
-                          <span className="flex items-start justify-between gap-3">
-                            <span className="font-medium">{item.name}</span>
-                            <span className="text-sm font-semibold text-amber-300">{item.price}</span>
-                          </span>
-                          <span className="mt-2 flex items-center gap-1.5 text-xs text-white/45">
-                            <Clock3 size={13} aria-hidden="true" /> {item.duration}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  </fieldset>
+                  <div className="flex flex-col gap-6">
+                    <fieldset>
+                      <legend className="mb-3 text-sm font-medium text-white/75">Escolha o tipo de corte</legend>
+                      <div className="grid gap-2 sm:grid-cols-2">
+                        {services.filter((item) => !item.isAddOn).map((item) => (
+                          <button
+                            key={item.id}
+                            type="button"
+                            aria-pressed={service === item.id}
+                            onClick={() => setService(item.id)}
+                            className={`rounded-xl border p-4 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
+                              service === item.id ? "border-amber-400/70 bg-amber-400/10" : "border-white/10 bg-white/[0.025] hover:border-white/25"
+                            }`}
+                          >
+                            <span className="flex items-start justify-between gap-3">
+                              <span className="font-medium">{item.name}</span>
+                              <span className="text-sm font-semibold text-amber-300">{item.price}</span>
+                            </span>
+                            <span className="mt-2 flex items-center gap-1.5 text-xs text-white/45">
+                              <Clock3 size={13} aria-hidden="true" /> {item.duration}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    </fieldset>
+                    <fieldset>
+                      <legend className="mb-3 text-sm font-medium text-white/75">Cuidados de barba <span className="font-normal text-white/40">(opcionais)</span></legend>
+                      <div className="flex flex-col gap-2">
+                        {services.filter((item) => item.isAddOn).map((item) => (
+                          <button
+                            key={item.id}
+                            type="button"
+                            aria-pressed={addOns.includes(item.id)}
+                            onClick={() => setAddOns((current) => current.includes(item.id) ? current.filter((id) => id !== item.id) : [...current, item.id])}
+                            className={`flex min-h-14 items-center justify-between gap-4 rounded-xl border px-4 py-3 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
+                              addOns.includes(item.id) ? "border-amber-400/70 bg-amber-400/10" : "border-white/10 bg-white/[0.025] hover:border-white/25"
+                            }`}
+                          >
+                            <span>
+                              <span className="block text-sm font-medium">{item.name}</span>
+                              <span className="mt-1 block text-xs text-white/45">{item.description}</span>
+                            </span>
+                            <span className="shrink-0 text-sm font-semibold text-amber-300">+ {item.price}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </fieldset>
+                  </div>
                 )}
 
                 {step === 1 && (
@@ -211,11 +240,7 @@ export function BookingModal({ open, onClose, initialService, initialBarber }: B
                           <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#292824] text-amber-300">
                             <Scissors size={17} aria-hidden="true" />
                           </span>
-                          <span className="min-w-0 flex-1">
-                            <span className="block font-medium">{item.name}</span>
-                            <span className="mt-1 block text-xs text-white/45">{item.specialty}</span>
-                          </span>
-                          <span className="text-xs text-white/40">{item.experience}</span>
+                          <span className="min-w-0 flex-1 font-medium">{item.name}</span>
                         </button>
                       ))}
                     </div>
@@ -268,8 +293,10 @@ export function BookingModal({ open, onClose, initialService, initialBarber }: B
                 {step === 3 && (
                   <div className="flex flex-col gap-4">
                     <div className="rounded-xl border border-white/10 bg-white/[0.025] p-4 text-sm text-white/65">
-                      <p className="font-medium text-white">{selectedService?.name} · {selectedService?.price}</p>
+                      <p className="font-medium text-white">Corte: {selectedService?.name}</p>
+                      {selectedAddOns.length > 0 && <p className="mt-1">Adicionais: {selectedAddOns.map((item) => item.name).join(", ")}</p>}
                       <p className="mt-1">{selectedBarber?.name} · {date && new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "long" }).format(new Date(`${date}T12:00:00`))} às {time}</p>
+                      <p className="mt-2 font-semibold text-amber-300">Total demonstrativo: {new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(totalPrice)}</p>
                     </div>
                     <label className="flex flex-col gap-2 text-sm text-white/75">
                       Seu nome
